@@ -1,0 +1,698 @@
+/* ==========================================================================
+   JK Land Promoters - Modern One-Page Contact Website
+   Palette: Forest Green (#081C12, #0E2E1E), Muted Gold (#C5A869, #D4AF37), White (#FFFFFF)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties (Design Tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette */
+  --bg-dark: #06150d;
+  --forest-900: #081c12;
+  --forest-800: #0d2b1c;
+  --forest-700: #143d28;
+  --forest-600: #1b4f35;
+  --forest-500: #256a47;
+  
+  --gold-100: #faf4e5;
+  --gold-200: #f2e2be;
+  --gold-300: #e5cb8f;
+  --gold-400: #d4af37;
+  --gold-500: #c5a869;
+  --gold-600: #a88a48;
+  --gold-700: #856a2f;
+
+  --whatsapp-green: #25d366;
+  --whatsapp-dark: #128c7e;
+
+  --text-white: #ffffff;
+  --text-off-white: #f5f8f5;
+  --text-muted: #b0c4b8;
+  --text-subtle: #7e998a;
+
+  /* Card Surfaces & Glassmorphism */
+  --card-bg: rgba(9, 28, 18, 0.88);
+  --card-border: rgba(212, 175, 55, 0.28);
+  --card-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.75), 0 0 50px rgba(197, 168, 105, 0.1);
+  --item-bg: rgba(20, 54, 37, 0.45);
+  --item-border: rgba(212, 175, 55, 0.16);
+  --item-hover-bg: rgba(28, 71, 49, 0.65);
+  --item-hover-border: rgba(212, 175, 55, 0.4);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.35s var(--ease-smooth);
+}
+
+/* --------------------------------------------------------------------------
+   Reset & Baseline
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: var(--text-off-white);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Full-Screen Aerial Background
+   -------------------------------------------------------------------------- */
+.bg-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-image {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  background-color: #081c12;
+  /* High-res aerial view of lush residential plotted land landscape */
+  background-image: 
+    linear-gradient(135deg, rgba(8, 28, 18, 0.4), rgba(4, 15, 9, 0.7)),
+    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2400&q=85');
+  background-size: cover;
+  background-position: center 40%;
+  background-repeat: no-repeat;
+  filter: brightness(0.7) contrast(1.1) saturate(1.15);
+  animation: slowPan 35s ease-in-out infinite alternate;
+}
+
+@keyframes slowPan {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate(-1%, -1%);
+  }
+}
+
+/* Layered Gradients: Deep Forest Green Atmospheric Overlay */
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 21, 13, 0.82) 0%,
+    rgba(9, 31, 20, 0.72) 40%,
+    rgba(6, 21, 13, 0.9) 100%
+  );
+  backdrop-filter: blur(3px);
+}
+
+.bg-radial-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(212, 175, 55, 0.12) 0%,
+    rgba(14, 46, 30, 0) 65%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Viewport Layout - Centered Full-Screen Single Contact Section
+   -------------------------------------------------------------------------- */
+.viewport-container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Digital Business Card Contact Section
+   -------------------------------------------------------------------------- */
+.contact-card {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 3rem 2.75rem 2.5rem;
+  overflow: hidden;
+  text-align: center;
+  animation: cardEntrance 0.9s var(--ease-smooth) both;
+  transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
+}
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Top Muted Gold Border Accent */
+.gold-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gold-400) 25%,
+    var(--gold-200) 50%,
+    var(--gold-400) 75%,
+    transparent 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Card Header: Logo, Company Name, Tagline
+   -------------------------------------------------------------------------- */
+.card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.logo-wrapper {
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 4px 14px rgba(212, 175, 55, 0.35));
+  transition: transform 0.4s var(--ease-smooth);
+}
+
+.logo-wrapper:hover {
+  transform: scale(1.05) rotate(1deg);
+}
+
+.company-logo {
+  width: 72px;
+  height: 72px;
+  display: block;
+}
+
+.company-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold-400);
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.company-name {
+  font-family: var(--font-serif);
+  font-size: 2.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  color: var(--text-white);
+  margin-bottom: 0.65rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.company-tagline {
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Section Divider
+   -------------------------------------------------------------------------- */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem auto 1.5rem;
+  max-width: 320px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+}
+
+.divider-gem {
+  color: var(--gold-400);
+  font-size: 0.65rem;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   Contact Section Lead
+   -------------------------------------------------------------------------- */
+.contact-lead {
+  margin-bottom: 1.6rem;
+}
+
+.contact-heading {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--gold-300);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.contact-subtext {
+  font-size: 0.88rem;
+  color: var(--text-subtle);
+  font-weight: 400;
+}
+
+/* --------------------------------------------------------------------------
+   Prominent Action Buttons: WhatsApp Us & Call Now
+   -------------------------------------------------------------------------- */
+.action-buttons-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1.4rem;
+  border-radius: 14px;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.btn-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.btn-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.btn-text strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.btn-text small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.85;
+  letter-spacing: 0.02em;
+}
+
+/* WhatsApp Button: Vibrant yet refined with Gold touch */
+.btn-whatsapp {
+  background: linear-gradient(135deg, #1ea952 0%, #128c7e 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 24px -6px rgba(18, 140, 126, 0.45);
+}
+
+.btn-whatsapp .btn-icon {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -4px rgba(37, 211, 102, 0.55);
+  background: linear-gradient(135deg, #25d366 0%, #159b8b 100%);
+}
+
+.btn-whatsapp:hover .btn-icon {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+/* Call Now Button: Royal Muted Gold & Dark Forest Velvet */
+.btn-call {
+  background: linear-gradient(135deg, #d4af37 0%, #a88a48 100%);
+  color: #07170f;
+  border: 1px solid rgba(250, 244, 229, 0.5);
+  box-shadow: 0 8px 24px -6px rgba(212, 175, 55, 0.35);
+}
+
+.btn-call .btn-icon {
+  background: rgba(7, 23, 15, 0.15);
+  color: #07170f;
+}
+
+.btn-call:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -4px rgba(212, 175, 55, 0.55);
+  background: linear-gradient(135deg, #e5cb8f 0%, #c5a869 100%);
+}
+
+.btn-call:hover .btn-icon {
+  transform: scale(1.1) rotate(6deg);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   Contact Details Grid
+   -------------------------------------------------------------------------- */
+.contact-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.detail-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background: var(--item-bg);
+  border: 1px solid var(--item-border);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  transition: all var(--transition-normal);
+}
+
+.detail-card:hover {
+  background: var(--item-hover-bg);
+  border-color: var(--item-hover-border);
+  transform: translateY(-2px);
+}
+
+.address-card {
+  grid-column: span 2;
+}
+
+.detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  color: var(--gold-400);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.detail-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.detail-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-400);
+  margin-bottom: 0.25rem;
+}
+
+.detail-values {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.detail-link {
+  color: var(--text-white);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.detail-link:hover {
+  color: var(--gold-300);
+  text-decoration: underline;
+}
+
+.separator {
+  color: var(--text-subtle);
+  font-size: 0.85rem;
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--whatsapp-green);
+  background: rgba(37, 211, 102, 0.12);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  margin-left: 0.4rem;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--whatsapp-green);
+  border-radius: 50%;
+  box-shadow: 0 0 0 rgba(37, 211, 102, 0.6);
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.detail-address {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--text-off-white);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Google Maps Action Link
+   -------------------------------------------------------------------------- */
+.map-link-container {
+  margin-bottom: 1.8rem;
+}
+
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--gold-200);
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  transition: all var(--transition-normal);
+}
+
+.map-btn .map-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--gold-400);
+}
+
+.map-btn .arrow-icon {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.25s ease;
+}
+
+.map-btn:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--gold-400);
+  color: var(--text-white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(212, 175, 55, 0.25);
+}
+
+.map-btn:hover .arrow-icon {
+  transform: translate(2px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   Card Footer & Trust Elements
+   -------------------------------------------------------------------------- */
+.card-footer {
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  padding-top: 1.25rem;
+}
+
+.trust-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.badge-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.badge-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold-400);
+}
+
+.badge-dot {
+  color: rgba(212, 175, 55, 0.4);
+}
+
+.copyright {
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+  letter-spacing: 0.03em;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 680px) {
+  .viewport-container {
+    padding: 1.25rem 0.85rem;
+  }
+
+  .contact-card {
+    padding: 2.25rem 1.25rem 1.75rem;
+    border-radius: 18px;
+  }
+
+  .company-name {
+    font-size: 2rem;
+  }
+
+  .company-tagline {
+    font-size: 0.88rem;
+  }
+
+  .contact-heading {
+    font-size: 1.55rem;
+  }
+
+  .action-buttons-group {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    padding: 0.85rem 1.15rem;
+  }
+
+  .contact-details-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .address-card {
+    grid-column: span 1;
+  }
+
+  .trust-badges {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .badge-dot {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .company-name {
+    font-size: 1.75rem;
+  }
+
+  .btn-text strong {
+    font-size: 0.95rem;
+  }
+
+  .btn-text small {
+    font-size: 0.68rem;
+  }
+}
